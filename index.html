@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年11月24日  周二  上海</title>
+<style>
+  :root {
+    --p: 0%;
+    --disc: min(76vw, 330px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: #3a2418;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bg {
+    position: fixed;
+    inset: -80px;
+    background-image: url("cover.jpg?v=3");
+    background-size: cover;
+    background-position: center;
+    filter: blur(80px) brightness(.62) saturate(1.18);
+    transform: scale(1.35);
+    z-index: -2;
+    transition: background-image .4s;
+  }
+  .bg-mask {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(74,44,25,.28), rgba(36,23,17,.82));
+    z-index: -1;
+  }
+  .player {
+    width: min(100%, 430px);
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 38px 28px 30px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- 黑胶唱片 ---------- */
+  .turntable {
+    position: relative;
+    width: var(--disc);
+    height: var(--disc);
+    margin: 96px auto 0;
+    flex: none;
+  }
+  .vinyl {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle at center, #1c1c1c 0 2px, #101010 2px 4px),
+      #111;
+    box-shadow:
+      0 0 0 14px rgba(255,255,255,.045),
+      0 24px 60px rgba(0,0,0,.62),
+      inset 0 0 0 1px rgba(255,255,255,.07);
+    display: grid;
+    place-items: center;
+    animation: spin 9s linear infinite;
+    animation-play-state: paused;
+  }
+  .playing .vinyl { animation-play-state: running; }
+  .vinyl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg,
+      rgba(255,255,255,.13), transparent 22%,
+      rgba(255,255,255,.03) 45%, transparent 60%,
+      rgba(255,255,255,.09) 78%, transparent 100%);
+    pointer-events: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .label {
+    position: relative;
+    width: 67%;
+    height: 67%;
+    border-radius: 50%;
+    background-image: url("cover.jpg?v=3");
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+    z-index: 1;
+  }
+
+  /* 唱针 */
+  .tonearm {
+    position: absolute;
+    top: -98px;
+    left: calc(50% - 30px);
+    width: 220px;
+    height: 190px;
+    transform-origin: 30px 20px;
+    transform: rotate(-6deg);
+    transition: transform .9s cubic-bezier(.34,.6,.35,1);
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 7px 9px rgba(0,0,0,.5));
+  }
+  .playing .tonearm { transform: rotate(20deg); }
+
+  /* ---------- 文本信息 ---------- */
+  .track-info {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 52px;
+    flex: none;
+  }
+  .info-main { min-width: 0; }
+  .info-main h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: .4px;
+    line-height: 1.35;
+    color: rgba(255,255,255,.96);
+  }
+  .sub {
+    margin-top: 7px;
+    font-size: 13px;
+    color: rgba(255,255,255,.55);
+  }
+
+  /* ---------- 进度条 ---------- */
+  .progress-section { margin-top: 26px; flex: none; }
+  .progress-track {
+    position: relative;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255,255,255,.22);
+    cursor: pointer;
+    touch-action: none;
+  }
+  .progress-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0%;
+    border-radius: 2px;
+    background: rgba(255,255,255,.92);
+  }
+  .progress-dot {
+    position: absolute;
+    top: 50%;
+    left: 0%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.16);
+    transform: translate(-50%, -50%);
+  }
+  .progress-meta {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 11px;
+    font-size: 12px;
+    color: rgba(255,255,255,.6);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 控制按钮 ---------- */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    margin-top: auto;
+    padding: 36px 4px 0;
+    flex: none;
+  }
+  .ctrl {
+    border: 0;
+    padding: 8px;
+    background: none;
+    color: rgba(255,255,255,.88);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform .18s, color .18s;
+  }
+  .ctrl:hover { transform: scale(1.08); color: #fff; }
+  .ctrl svg { width: 31px; height: 31px; fill: currentColor; }
+  .ctrl.play svg { width: 46px; height: 46px; }
+
+  @media (max-height: 720px) {
+    .turntable { margin-top: 60px; }
+    .track-info { margin-top: 34px; }
+    .controls { padding-top: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <div class="bg-mask"></div>
+
+  <main class="player" id="player">
+    <!-- 黑胶唱片 -->
+    <section class="turntable">
+      <div class="vinyl">
+        <div class="label" id="label"></div>
+      </div>
+      <div class="tonearm" aria-hidden="true">
+        <svg viewBox="0 0 220 190" width="220" height="190">
+          <circle cx="30" cy="20" r="14" fill="#f3f0ea"/>
+          <circle cx="30" cy="20" r="5" fill="#6b4a33"/>
+          <path d="M30 20 C 78 16, 128 58, 170 118" fill="none" stroke="#f3f0ea" stroke-width="9" stroke-linecap="round"/>
+          <rect x="164" y="108" width="34" height="17" rx="4" transform="rotate(32 164 108)" fill="#f3f0ea"/>
+          <rect x="188" y="120" width="9" height="8" rx="2" transform="rotate(32 188 120)" fill="#cbbba8"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 文本信息 -->
+    <section class="track-info">
+      <div class="info-main">
+        <h1>2026年11月24日&nbsp;&nbsp;周二&nbsp;&nbsp;上海</h1>
+        <div class="sub" id="trackTip">第 1 / 1 首</div>
+      </div>
+    </section>
+
+    <!-- 进度条 -->
+    <section class="progress-section">
+      <div class="progress-track" id="progressTrack" aria-label="播放进度">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-dot" id="progressDot"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="curTime">00:00</span>
+        <span id="durTime">00:00</span>
+      </div>
+    </section>
+
+    <!-- 功能键 -->
+    <section class="controls">
+      <button class="ctrl" id="prevBtn" title="上一首" aria-label="上一首">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-11-7z"/></svg>
+      </button>
+      <button class="ctrl play" id="playBtn" title="播放/暂停" aria-label="播放">
+        <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="ctrl" id="nextBtn" title="下一首" aria-label="下一首">
+        <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+      </button>
+    </section>
+  </main>
+
+  <audio id="audio" preload="metadata"></audio>
+
+<script>
+(function () {
+  "use strict";
+
+  // 素材路径：线上访问需带上分享码，本地预览则直接使用相对路径。
+  const shareCode = new URLSearchParams(location.search).get("sharecode") || "";
+  function assetUrl(file) {
+    return file + "?v=3" + (shareCode ? "&sharecode=" + encodeURIComponent(shareCode) : "");
+  }
+
+  // 换歌/换图时改这里即可：src = 音频路径，cover = 唱片中心图片路径。
+  // duration 填 0 表示以音频文件的真实时长为准（加载后自动读取）。
+  // external = 外部音乐链接：切到这首时不加载本地音频，改为跳转该链接播放。
+  const tracks = [
+    { title: "2026年11月24日  周二  上海", src: "20261124D.mp3", cover: "cover.jpg", duration: 0 },
+    { title: "皮下 - 许嵩", src: "", cover: "cover.jpg", duration: 240, external: "https://i.y.qq.com/v8/playsong.html?songmid=003ewFTd2iAaZ4&ADTAG=h5_play_song" }
+  ];
+
+  const PLAY_ICON  = '<path d="M8 5v14l11-7z"/>';
+  const PAUSE_ICON = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+
+  const player     = document.getElementById("player");
+  const audio      = document.getElementById("audio");
+  const label      = document.getElementById("label");
+  const bg         = document.getElementById("bg");
+  const playBtn    = document.getElementById("playBtn");
+  const playIcon   = document.getElementById("playIcon");
+  const prevBtn    = document.getElementById("prevBtn");
+  const nextBtn    = document.getElementById("nextBtn");
+  const progressTrack = document.getElementById("progressTrack");
+  const progressFill  = document.getElementById("progressFill");
+  const progressDot   = document.getElementById("progressDot");
+  const curTime    = document.getElementById("curTime");
+  const durTime    = document.getElementById("durTime");
+  const trackTip   = document.getElementById("trackTip");
+
+  let index = 0;
+  let isPlaying = false;
+  let simulatedTime = 0;
+  let isSeeking = false;
+  let lastFrame = 0;
+
+  const track = () => tracks[index];
+  const hasRealAudio = () => Boolean(track().src);
+
+  function getDuration() {
+    // 优先使用音频文件的真实时长，未加载完成前显示 00:00。
+    if (hasRealAudio() && Number.isFinite(audio.duration) && audio.duration > 0) return audio.duration;
+    return track().duration || 0;
+  }
+  function getTime() { return hasRealAudio() ? audio.currentTime : simulatedTime; }
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  }
+
+  function applyCover() {
+    const cover = track().cover || "cover.jpg";
+    const url = assetUrl(cover);
+    label.style.backgroundImage = 'url("' + url + '")';
+    bg.style.backgroundImage = 'url("' + url + '")';
+  }
+
+  function render() {
+    const duration = getDuration();
+    const time = Math.min(getTime(), duration);
+    const pct = duration > 0 ? (time / duration) * 100 : 0;
+    curTime.textContent = formatTime(time);
+    durTime.textContent = formatTime(duration);
+    progressFill.style.width = pct + "%";
+    progressDot.style.left = pct + "%";
+    trackTip.textContent = "第 " + (index + 1) + " / " + tracks.length + " 首";
+  }
+
+  function play() {
+    isPlaying = true;
+    player.classList.add("playing");
+    playIcon.innerHTML = PAUSE_ICON;
+    playBtn.setAttribute("aria-label", "暂停");
+    if (hasRealAudio()) {
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+  }
+  function pause() {
+    isPlaying = false;
+    player.classList.remove("playing");
+    playIcon.innerHTML = PLAY_ICON;
+    playBtn.setAttribute("aria-label", "播放");
+    if (hasRealAudio()) audio.pause();
+  }
+  function togglePlay() { isPlaying ? pause() : play(); }
+
+  function loadTrack(i, autoplay) {
+    index = (i + tracks.length) % tracks.length;
+    simulatedTime = 0;
+    audio.pause();
+    if (track().src && !track().external) {
+      audio.src = assetUrl(track().src);
+      audio.load();
+    } else {
+      audio.removeAttribute("src");
+    }
+    applyCover();
+    autoplay ? play() : pause();
+    render();
+  }
+
+  function seekTo(pct) {
+    const t = getDuration() * pct / 100;
+    if (hasRealAudio()) {
+      try { audio.currentTime = t; } catch (e) {}
+    } else {
+      simulatedTime = t;
+    }
+    render();
+  }
+
+  playBtn.addEventListener("click", togglePlay);
+  // 下一首：若下一首是外部音乐链接则跳转网页播放，否则页面内切换
+  nextBtn.addEventListener("click", function () {
+    const next = tracks[(index + 1) % tracks.length];
+    if (next.external) {
+      // 用新标签页打开：本次点击的"用户激活"会传递过去，浏览器更容易允许自动播放；
+      // 弹窗被拦截时（如微信内置浏览器）退回当前页跳转。
+      const win = window.open(next.external, "_blank");
+      if (!win) window.location.href = next.external;
+      return;
+    }
+    loadTrack((index + 1) % tracks.length, isPlaying);
+  });
+  // 上一首：跳过外部链接曲目，只在本地音频之间切换
+  prevBtn.addEventListener("click", function () {
+    if (getTime() > 3) { seekTo(0); return; }
+    let i = (index - 1 + tracks.length) % tracks.length;
+    while (tracks[i].external && i !== index) i = (i - 1 + tracks.length) % tracks.length;
+    loadTrack(i, isPlaying);
+  });
+
+  // 进度条：点击/拖动跳转，圆点随播放进度实时移动
+  function pctFromEvent(e) {
+    const rect = progressTrack.getBoundingClientRect();
+    const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+    return Math.max(0, Math.min(100, (clientX - rect.left) / rect.width * 100));
+  }
+  progressTrack.addEventListener("pointerdown", function (e) {
+    isSeeking = true;
+    if (progressTrack.setPointerCapture) progressTrack.setPointerCapture(e.pointerId);
+    seekTo(pctFromEvent(e));
+  });
+  progressTrack.addEventListener("pointermove", function (e) {
+    if (isSeeking) seekTo(pctFromEvent(e));
+  });
+  function endSeek() { isSeeking = false; }
+  progressTrack.addEventListener("pointerup", endSeek);
+  progressTrack.addEventListener("pointercancel", endSeek);
+
+  // 播放结束：回到本曲开头并暂停（外部链接曲目不自动跳转）
+  audio.addEventListener("ended", function () { loadTrack(index, false); });
+  audio.addEventListener("loadedmetadata", render);
+  audio.addEventListener("timeupdate", render);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.code === "Space" && e.target !== progress) {
+      e.preventDefault();
+      togglePlay();
+    } else if (e.code === "ArrowRight") {
+      e.preventDefault();
+      const d = getDuration(); if (!d) return;
+      seekTo(Math.min(100, getTime() / d * 100 + 5 / d * 100));
+    } else if (e.code === "ArrowLeft") {
+      e.preventDefault();
+      const d = getDuration(); if (!d) return;
+      seekTo(Math.max(0, getTime() / d * 100 - 5 / d * 100));
+    }
+  });
+
+  function frame(ts) {
+    if (lastFrame) {
+      const dt = (ts - lastFrame) / 1000;
+      if (isPlaying && !hasRealAudio() && !isSeeking) {
+        simulatedTime += dt;
+        if (simulatedTime >= getDuration()) loadTrack((index + 1) % tracks.length, true);
+      }
+    }
+    lastFrame = ts;
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  loadTrack(0, false);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
